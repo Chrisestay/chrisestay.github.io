@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christian Estay Ojeda — Capitán de Alta Mar · Marine Specialist</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -64,6 +65,32 @@
   .hub-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; text-align: center; margin-bottom: 1.5rem; }
   .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0.9rem; }
   .link-card > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+
+  /* CONTACTO RÁPIDO */
+  .quick { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem 2rem; margin-bottom: 2.25rem; }
+  .quick a { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; width: 84px; color: var(--cream); text-decoration: none; font-size: 0.9rem; }
+  .quick i { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; color: #fff; transition: transform 0.25s; }
+  .quick a:hover i { transform: translateY(-4px); }
+  .quick .q-wa i, .wa-float { background: #128C4B; }
+  .quick .q-li i { background: #0A66C2; }
+  .quick .q-cv i { background: var(--gold); color: var(--navy); }
+  .quick .q-em i { background: #B93A2E; }
+  .wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2rem; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,0.45); }
+  .quick a:focus-visible, .wa-float:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+  #home.active ~ .wa-float { display: none; }
+  .link-icon i { color: var(--gold-light); }
+
+  /* CV COMPLETO */
+  .cv-summary { color: var(--text-muted); line-height: 1.8; margin-bottom: 1.25rem; }
+  .cv-pdf { margin-bottom: 2.5rem; }
+  .cv-h { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.5rem; color: var(--cream); margin: 2.75rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(201,168,76,0.25); }
+  .cv-h3 { font-size: 0.95rem; font-weight: 600; color: var(--gold-light); margin: 1.5rem 0 0.6rem; }
+  .cv-list { list-style: none; }
+  .cv-list li { position: relative; padding-left: 1.1rem; margin-bottom: 0.55rem; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+  .cv-list li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+  .cv-list strong { color: var(--cream); font-weight: 600; }
+  .cv-cols { columns: 2; column-gap: 2.5rem; }
+  .cv-cols li { break-inside: avoid; }
 
   /* ABOUT */
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
@@ -191,6 +218,9 @@
     nav { padding: 0.75rem 1rem; }
     .nav-center { gap: 0.6rem; }
     .about-grid { grid-template-columns: 1fr; }
+    .cv-cols { columns: 1; }
+    .quick { gap: 1.25rem 0.75rem; }
+    .quick a { width: 72px; }
     #home .hero-content { padding-top: 10.5rem; }
     .hub { padding-left: 1rem; padding-right: 1rem; }
     .tabs-nav { flex-wrap: wrap; }
@@ -242,15 +272,19 @@
   </div>
   <div class="hub">
     <h2 class="hub-title" data-i18n="hub.title"></h2>
+    <div class="quick">
+      <a class="q-wa" href="https://wa.me/56997396901" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+      <a class="q-li" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>
+      <a class="q-cv" href="#" onclick="event.preventDefault();showSection('cv')"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
+      <a class="q-em" href="mailto:estay.christian@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Gmail</a>
+    </div>
     <div class="hub-grid">
-      <a class="link-card" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><div class="link-icon">💼</div><div><div class="link-name">LinkedIn</div><div class="link-desc" data-i18n="links.linkedin_desc"></div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="files/christian_estay_resume.pdf" download><div class="link-icon">📄</div><div><div class="link-name" data-i18n="hub.cv"></div><div class="link-desc" data-i18n="hub.cv_desc"></div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="https://captainchristian8.wordpress.com/" target="_blank" rel="noopener"><div class="link-icon">📝</div><div><div class="link-name">WordPress</div><div class="link-desc" data-i18n="hub.blog_desc"></div></div><div class="link-arrow">→</div></a>
-      <a class="link-card" href="mailto:estay.christian@gmail.com" ><div class="link-icon">✉️</div><div><div class="link-name">Gmail</div><div class="link-desc">estay.christian@gmail.com</div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="https://scholar.google.com/citations?hl=en&user=Gzaf-T0AAAAJ" target="_blank" rel="noopener"><div class="link-icon">🎓</div><div><div class="link-name">Google Scholar</div><div class="link-desc" data-i18n="links.scholar_desc"></div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="https://orcid.org/0009-0001-8746-9973" target="_blank" rel="noopener"><div class="link-icon">🔬</div><div><div class="link-name">ORCID</div><div class="link-desc" data-i18n="links.orcid_desc"></div></div><div class="link-arrow">→</div></a>
-      <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon">📷</div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
-      <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon">💬</div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-instagram"></i></div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-x-twitter"></i></div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="#" onclick="event.preventDefault();showSection('papers')"><div class="link-icon">📚</div><div><div class="link-name">Papers</div><div class="link-desc" data-i18n="hub.papers_desc"></div></div><div class="link-arrow">→</div></a>
       <a class="link-card" href="#" onclick="event.preventDefault();showSection('titulos')"><div class="link-icon">⚓</div><div><div class="link-name" data-i18n="hub.deg"></div><div class="link-desc" data-i18n="hub.deg_desc"></div></div><div class="link-arrow">→</div></a>
     </div>
@@ -362,6 +396,11 @@
       <div class="section-number">03</div>
       <div><div class="section-eyebrow" data-i18n="cv.eyebrow"></div><h2 class="section-title" data-i18n="cv.title"></h2></div>
     </div>
+    <p class="cv-summary" data-i18n="cv.summary"></p>
+    <a class="download-btn cv-pdf" href="files/christian_estay_resume.pdf" download data-i18n="cv.pdf"></a>
+    <h3 class="cv-h" data-i18n="cv.h_comp"></h3>
+    <ul class="cv-list cv-cols" data-i18n="cv.comp"></ul>
+    <h3 class="cv-h" data-i18n="cv.h_exp"></h3>
     <div class="cv-timeline">
       <div class="cv-entry">
         <div class="cv-dot"></div>
@@ -413,13 +452,39 @@
       </div>
       <div class="cv-entry">
         <div class="cv-dot"></div>
+        <div class="cv-period">2014 — 2016</div>
+        <div class="cv-role">Marine Superintendent — HSE, Logistics & CSM</div>
+        <div class="cv-company">Petro Services</div>
+        <div class="cv-desc" data-i18n="cv.desc_petro"></div>
+        <div class="cv-tags"><span class="cv-tag">HSE</span><span class="cv-tag">Tenders / RFPs</span><span class="cv-tag">Crewing</span></div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-dot"></div>
         <div class="cv-period">2011 — 2013</div>
-        <div class="cv-role">Port Captain / Marine Supervisor</div>
+        <div class="cv-role">Port Captain / Marine Supervisor · Base Manager (2011)</div>
         <div class="cv-company">International Tidewater Marine · Saudi Arabia</div>
         <div class="cv-desc" data-i18n="cv.desc_tide"></div>
         <div class="cv-tags"><span class="cv-tag">Vessel Management</span><span class="cv-tag">OVID</span><span class="cv-tag">Anchor Handling</span></div>
       </div>
     </div>
+    <h3 class="cv-h" data-i18n="cv.h_early"></h3>
+    <ul class="cv-list" data-i18n="cv.early"></ul>
+    <h3 class="cv-h" data-i18n="cv.h_teach"></h3>
+    <ul class="cv-list" data-i18n="cv.teach"></ul>
+    <h3 class="cv-h" data-i18n="cv.h_edu"></h3>
+    <h4 class="cv-h3" data-i18n="cv.h_grad"></h4>
+    <ul class="cv-list" data-i18n="cv.grad"></ul>
+    <h4 class="cv-h3" data-i18n="cv.h_exec"></h4>
+    <ul class="cv-list" data-i18n="cv.exec"></ul>
+    <h4 class="cv-h3" data-i18n="cv.h_dip"></h4>
+    <ul class="cv-list" data-i18n="cv.dip"></ul>
+    <h3 class="cv-h" data-i18n="cv.h_certs"></h3>
+    <h4 class="cv-h3" data-i18n="cv.h_c_mar"></h4>
+    <ul class="cv-list cv-cols" data-i18n="cv.c_mar"></ul>
+    <h4 class="cv-h3" data-i18n="cv.h_c_hse"></h4>
+    <ul class="cv-list cv-cols" data-i18n="cv.c_hse"></ul>
+    <h4 class="cv-h3" data-i18n="cv.h_c_lead"></h4>
+    <ul class="cv-list cv-cols" data-i18n="cv.c_lead"></ul>
   </div>
 </section>
 
@@ -688,9 +753,9 @@
     <div style="margin-bottom:2rem;">
       <div class="link-section-title" data-i18n="links.sec5"></div>
       <div class="links-grid">
-        <a class="link-card" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><div class="link-icon">💼</div><div><div class="link-name">LinkedIn</div><div class="link-desc" data-i18n="links.linkedin_desc"></div></div><div class="link-arrow">→</div></a>
-        <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon">📷</div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
-        <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon">💬</div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
+        <a class="link-card" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-linkedin-in"></i></div><div><div class="link-name">LinkedIn</div><div class="link-desc" data-i18n="links.linkedin_desc"></div></div><div class="link-arrow">→</div></a>
+        <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-instagram"></i></div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
+        <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-x-twitter"></i></div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
       </div>
     </div>
     <div style="margin-bottom:2rem;">
@@ -735,6 +800,7 @@
     <div>
       <div class="link-section-title" data-i18n="links.sec4"></div>
       <div class="links-grid">
+        <a class="link-card" href="https://wa.me/56997396901" target="_blank" rel="noopener"><div class="link-icon"><i class="fa-brands fa-whatsapp"></i></div><div><div class="link-name">WhatsApp</div><div class="link-desc" data-i18n="links.wa_desc"></div></div><div class="link-arrow">→</div></a>
         <a class="link-card" href="mailto:estay.christian@gmail.com" style="text-decoration:none;">
           <div class="link-icon">✉️</div><div><div class="link-name" data-i18n="links.email_name"></div><div class="link-desc">estay.christian@gmail.com</div></div><div class="link-arrow">→</div>
         </a>
@@ -746,6 +812,8 @@
   </div>
 </section>
 
+<a class="wa-float" href="https://wa.me/56997396901" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
 <footer>
   <p>© 2026 <span>Christian Estay Ojeda</span> · <span data-i18n="footer.role"></span></p>
   <p style="margin-top:0.5rem;font-size:0.7rem;" data-i18n="footer.tagline"></p>
@@ -754,6 +822,31 @@
 <script>
 const i18n = {
   es: {
+    "links.wa_desc":"Escríbeme directamente",
+    "cv.pdf":"⬇ Descargar CV en PDF",
+    "cv.summary":"Líder de operaciones marítimas con 30 años de experiencia internacional dirigiendo logística marina, flotas offshore y proyectos complejos de rig move en América, Medio Oriente, Europa y Asia-Pacífico. Trayectoria en eficiencia operacional, HSE y cumplimiento de estándares de Saudi Aramco, DNV, ABL e IMO.",
+    "cv.desc_petro":"Dirigió logística, operaciones marinas y programas HSE. Lideró desarrollo de negocios y licitaciones, negoció contratos con proveedores y contrató y gestionó tripulaciones.",
+    "cv.h_comp":"Competencias principales",
+    "cv.h_exp":"Experiencia profesional",
+    "cv.h_early":"Experiencia marítima anterior",
+    "cv.h_teach":"Docencia y actividad académica",
+    "cv.h_edu":"Formación",
+    "cv.h_grad":"Título marítimo y estudios de grado y postgrado",
+    "cv.h_exec":"Formación ejecutiva",
+    "cv.h_dip":"Diplomados",
+    "cv.h_certs":"Certificaciones y formación continua",
+    "cv.h_c_mar":"Operaciones marinas",
+    "cv.h_c_hse":"HSE y cumplimiento",
+    "cv.h_c_lead":"Liderazgo y negocios",
+    "cv.comp":"<li>Gestión de operaciones marinas</li><li>Gestión de flota y logística</li><li>Operaciones de rig move (AHTS/DP)</li><li>Cumplimiento y auditorías Aramco</li><li>HSE — ISM / ISPS / MLC</li><li>Loading Master (LNG y petróleo)</li><li>Amarre y carga de LNG</li><li>Planificación estratégica</li><li>Mejora de procesos y HSE</li><li>Licitaciones / RFP</li><li>Formación de equipos y mentoría</li><li>Control de presupuesto y costos</li><li>IA agéntica</li>",
+    "cv.early":"<li><strong>Owner Representative</strong> — Mermaid Singapore · Batam, Indonesia</li><li><strong>Captain / SDPO</strong> (buque cablero) — Mermaid Australia Marine · Singapur</li><li><strong>Second Captain</strong> — Hornbeck · Trinidad y Tobago</li><li><strong>Chief Officer</strong> — Tidewater International</li><li><strong>Business Development</strong> — Pollux Chile</li><li><strong>Second Officer / Chief Officer</strong> — Olympo S.A. & Ultragas · Valparaíso, Chile</li><li><strong>Third Officer</strong> — Southern Ship Management (CSAV) · Valparaíso, Chile</li><li>Experiencia en buques LPG como tercer, segundo y primer oficial (1999 – 2004)</li>",
+    "cv.teach":"<li><strong>Profesor guía de tesis</strong> — Universidad Andrés Bello (2023 – 2024)</li><li><strong>Docente a distancia</strong>, programa de especialización marina — UNAB & SAAM Towage (2023 – 2026)</li><li><strong>Profesor líder</strong>, curso para capitanes de remolcadores ASD (simulador Wärtsilä) — Universidad Andrés Bello / Laureate (2017 – 2018)</li><li><strong>Instructor</strong>, curso OMI 1.05 Gas Tanker — CIMAR, Armada de Chile (2003)</li>",
+    "cv.grad":"<li><strong>Master Mariner, Unlimited</strong> — Autoridad Marítima de Chile (junio 2013)</li><li><strong>Doctorado Honorario en Negocios y Administración</strong> — EMIT, Suiza (dic. 2024)</li><li><strong>Candidato a Doctor en Management</strong> — Universidad Católica de Murcia, España / Exeed College Dubai (4.º año)</li><li><strong>Bachelor of Arts with Honours</strong> — Liverpool John Moores University, Reino Unido (junio 2025)</li><li><strong>MPhil in Applied Business Leadership & Management</strong> (julio 2023)</li><li><strong>MBA</strong> — Universidad Católica de Murcia, España / Exeed College Dubai (junio 2023)</li><li><strong>Magíster en Logística y Gestión de Operaciones</strong> — Universidad Andrés Bello, Chile (julio 2020)</li><li><strong>Diploma de Postgrado en Gestión de Operaciones</strong> — Universidad Adolfo Ibáñez, Chile (2008 – 2009)</li>",
+    "cv.exec":"<li>Professional Certificate in Digital Transformation — MIT (2024)</li><li>Executive Program in Neuroscience for Business — MIT (2024)</li><li>Management & Business Excellence — Columbia University (2021)</li><li>Breakthrough Innovation — Columbia Business School (2020)</li><li>Negotiation — University of Michigan (2017)</li><li>Otros programas MIT: Cultural Awareness, Leadership, Technological Development Management</li>",
+    "cv.dip":"<li>Advanced Diploma in Flag-State Inspection & Classifications — IAMSP / IAMCS (2022)</li><li>Gestión de la Cadena de Suministro — Universidad Andrés Bello (2019)</li><li>Gestión de Inventarios — Universidad Andrés Bello (2019)</li><li>Gestión Logística — Universidad Andrés Bello (2019)</li><li>Dirección de Operaciones — Universidad Andrés Bello (2018)</li>",
+    "cv.c_mar":"<li>Loading Master — Incamp Institute (2020)</li><li>Curso Mooring & Loading Master</li><li>Dynamic Positioning Operator (DPO) Unlimited — Aberdeen College, UK</li><li>Sistema de mantenimiento AMOS</li><li>Navegación en aguas antárticas</li><li>Curso de practicaje para canales y puertos — DIRECTEMAR</li><li>Cursos OMI 1.01 a 6.10</li><li>HUET, H₂S y operador de grúa</li>",
+    "cv.c_hse":"<li>ISM Lead Auditor — ABS Academy, Dubai</li><li>ISPS Internal Auditor — ABS Academy, Dubai</li><li>ILO-MLC — ABS Academy, Dubai</li><li>ISO 45001 — Requirements & Internal Auditing</li><li>Marine Investigation Certificate — MTA, UK</li>",
+    "cv.c_lead":"<li>Successful Negotiation — University of Michigan</li><li>Business Awareness — Universidad Adolfo Ibáñez</li><li>Psicología del líder</li><li>Técnicas de trabajo en equipo y motivación</li><li>Economía y administración del transporte marítimo</li><li>Seminario de seguros marítimos</li>",
     "hub.title":"Toda mi información en un solo lugar","hub.cv":"Curriculum Vitae","hub.cv_desc":"Descargar en PDF","hub.blog_desc":"Artículos y reflexiones","hub.papers_desc":"Tesis, investigaciones y publicaciones","hub.deg":"Títulos y certificados","hub.deg_desc":"Formación, STCW y documentos","links.sec5":"Redes profesionales y sociales","papers.read":"→ Leer",
     nav: ['Inicio','Sobre mí','Servicios','CV','Títulos & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Bienvenido a bordo","hero.subtitle":"Capitán de Naves · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",
@@ -831,6 +924,31 @@ const i18n = {
     "footer.role":"Capitán de Naves · Marine Specialist","footer.tagline":"Navegando hacia nuevos horizontes ⚓"
   },
   en: {
+    "links.wa_desc":"Message me directly",
+    "cv.pdf":"⬇ Download CV as PDF",
+    "cv.summary":"Maritime operations leader with 30 years of international experience directing marine logistics, offshore fleets and complex rig-move projects across the Americas, the Middle East, Europe and Asia-Pacific. Track record in operational efficiency, HSE performance and compliance with Saudi Aramco, DNV, ABL and IMO standards.",
+    "cv.desc_petro":"Directed logistics, marine operations and HSE programs. Led business development and tenders, negotiated vendor contracts, and hired and managed marine crews.",
+    "cv.h_comp":"Core competencies",
+    "cv.h_exp":"Professional experience",
+    "cv.h_early":"Earlier maritime experience",
+    "cv.h_teach":"Teaching & academic engagements",
+    "cv.h_edu":"Education",
+    "cv.h_grad":"Maritime qualification, undergraduate & postgraduate studies",
+    "cv.h_exec":"Executive education",
+    "cv.h_dip":"Specialised diplomas",
+    "cv.h_certs":"Certifications & continuing education",
+    "cv.h_c_mar":"Marine operations",
+    "cv.h_c_hse":"Marine HSE & compliance",
+    "cv.h_c_lead":"Leadership & business",
+    "cv.comp":"<li>Marine operations management</li><li>Fleet & logistics management</li><li>Rig move operations (AHTS/DP)</li><li>Aramco compliance & audits</li><li>HSE — ISM / ISPS / MLC</li><li>Loading Master (LNG & oil)</li><li>LNG loading & mooring</li><li>Strategic planning</li><li>Process & HSE improvement</li><li>Tenders / RFPs</li><li>Team building & mentorship</li><li>Budget & cost control</li><li>Agentic AI</li>",
+    "cv.early":"<li><strong>Owner Representative</strong> — Mermaid Singapore · Batam, Indonesia</li><li><strong>Captain / SDPO</strong> (cable-layer vessel) — Mermaid Australia Marine · Singapore Branch</li><li><strong>Second Captain</strong> — Hornbeck · Trinidad & Tobago</li><li><strong>Chief Officer</strong> — Tidewater International</li><li><strong>Business Development</strong> — Pollux Chile</li><li><strong>Second Officer / Chief Officer</strong> — Olympo S.A. & Ultragas · Valparaíso, Chile</li><li><strong>Third Officer</strong> — Southern Ship Management (CSAV) · Valparaíso, Chile</li><li>LPG experience as third, second and chief officer (1999 – 2004)</li>",
+    "cv.teach":"<li><strong>Thesis Advisor Professor</strong> — Universidad Andrés Bello (2023 – 2024)</li><li><strong>Distance Faculty</strong>, Marine Specialization Program — UNAB & SAAM Towage (2023 – 2026)</li><li><strong>Lead Professor</strong>, ASD Tug Captains Course (Wärtsilä simulator) — Universidad Andrés Bello / Laureate (2017 – 2018)</li><li><strong>Instructor</strong>, IMO 1.05 Gas Tanker Course — CIMAR, Chilean Navy (2003)</li>",
+    "cv.grad":"<li><strong>Master Mariner, Unlimited</strong> — Chilean Port Maritime Authority (June 2013)</li><li><strong>Honorary Doctorate in Business & Administration</strong> — EMIT, Switzerland (Dec 2024)</li><li><strong>Doctoral Candidate in Management</strong> — Universidad Católica de Murcia, Spain / Exeed College Dubai (Year 4)</li><li><strong>Bachelor of Arts with Honours</strong> — Liverpool John Moores University, UK (June 2025)</li><li><strong>MPhil in Applied Business Leadership & Management</strong> (July 2023)</li><li><strong>MBA</strong> — Universidad Católica de Murcia, Spain / Exeed College Dubai (June 2023)</li><li><strong>Magíster in Logistics & Operations Management</strong> — Universidad Andrés Bello, Chile (July 2020)</li><li><strong>Post-Graduate Diploma in Operations Management</strong> — Universidad Adolfo Ibáñez, Chile (2008 – 2009)</li>",
+    "cv.exec":"<li>Professional Certificate in Digital Transformation — MIT (2024)</li><li>Executive Program in Neuroscience for Business — MIT (2024)</li><li>Management & Business Excellence — Columbia University (2021)</li><li>Breakthrough Innovation — Columbia Business School (2020)</li><li>Negotiation — University of Michigan (2017)</li><li>Additional MIT programs: Cultural Awareness, Leadership, Technological Development Management</li>",
+    "cv.dip":"<li>Advanced Diploma in Flag-State Inspection & Classifications — IAMSP / IAMCS (2022)</li><li>Supply Chain Management — Universidad Andrés Bello (2019)</li><li>Inventories Management — Universidad Andrés Bello (2019)</li><li>Logistics Management — Universidad Andrés Bello (2019)</li><li>Direction of Operations — Universidad Andrés Bello (2018)</li>",
+    "cv.c_mar":"<li>Loading Master — Incamp Institute (2020)</li><li>Mooring & Loading Master Course</li><li>Dynamic Positioning Operator (DPO) Unlimited — Aberdeen College, UK</li><li>AMOS Maintenance System Course</li><li>Antarctic Waters Navigation Certificate</li><li>Pilot Course for Channels & Ports — DIRECTEMAR</li><li>IMO Courses 1.01 through 6.10</li><li>HUET, H₂S and Crane Operator</li>",
+    "cv.c_hse":"<li>ISM Lead Auditor — ABS Academy, Dubai</li><li>ISPS Internal Auditor — ABS Academy, Dubai</li><li>ILO-MLC — ABS Academy, Dubai</li><li>ISO 45001 — Requirements & Internal Auditing</li><li>Marine Investigation Certificate — MTA, UK</li>",
+    "cv.c_lead":"<li>Successful Negotiation — University of Michigan</li><li>Business Awareness — Universidad Adolfo Ibáñez</li><li>Leader Psychology</li><li>Teamwork & Motivation Techniques</li><li>Economy & Administration of Maritime Transport</li><li>Maritime Insurance Seminar</li>",
     "hub.title":"Everything about me in one place","hub.cv":"Curriculum Vitae","hub.cv_desc":"Download as PDF","hub.blog_desc":"Articles and reflections","hub.papers_desc":"Theses, research and publications","hub.deg":"Degrees & certificates","hub.deg_desc":"Education, STCW and documents","links.sec5":"Professional & Social Networks","papers.read":"→ Read",
     nav: ['Home','About me','Services','CV','Degrees & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Welcome aboard","hero.subtitle":"Ship Captain · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",
@@ -908,6 +1026,31 @@ const i18n = {
     "footer.role":"Ship Captain · Marine Specialist","footer.tagline":"Navigating toward new horizons ⚓"
   },
   pt: {
+    "links.wa_desc":"Fale comigo diretamente",
+    "cv.pdf":"⬇ Baixar CV em PDF",
+    "cv.summary":"Líder de operações marítimas com 30 anos de experiência internacional dirigindo logística marítima, frotas offshore e projetos complexos de rig move nas Américas, Oriente Médio, Europa e Ásia-Pacífico. Trajetória em eficiência operacional, HSE e conformidade com os padrões da Saudi Aramco, DNV, ABL e IMO.",
+    "cv.desc_petro":"Dirigiu logística, operações marítimas e programas de HSE. Liderou desenvolvimento de negócios e licitações, negociou contratos com fornecedores e contratou e gerenciou tripulações.",
+    "cv.h_comp":"Competências principais",
+    "cv.h_exp":"Experiência profissional",
+    "cv.h_early":"Experiência marítima anterior",
+    "cv.h_teach":"Docência e atividade acadêmica",
+    "cv.h_edu":"Formação",
+    "cv.h_grad":"Título marítimo, graduação e pós-graduação",
+    "cv.h_exec":"Educação executiva",
+    "cv.h_dip":"Diplomas especializados",
+    "cv.h_certs":"Certificações e formação contínua",
+    "cv.h_c_mar":"Operações marítimas",
+    "cv.h_c_hse":"HSE e conformidade",
+    "cv.h_c_lead":"Liderança e negócios",
+    "cv.comp":"<li>Gestão de operações marítimas</li><li>Gestão de frota e logística</li><li>Operações de rig move (AHTS/DP)</li><li>Conformidade e auditorias Aramco</li><li>HSE — ISM / ISPS / MLC</li><li>Loading Master (LNG e petróleo)</li><li>Amarração e carga de LNG</li><li>Planejamento estratégico</li><li>Melhoria de processos e HSE</li><li>Licitações / RFPs</li><li>Formação de equipes e mentoria</li><li>Controle de orçamento e custos</li><li>IA agêntica</li>",
+    "cv.early":"<li><strong>Owner Representative</strong> — Mermaid Singapore · Batam, Indonesia</li><li><strong>Captain / SDPO</strong> (navio lançador de cabos) — Mermaid Australia Marine · Singapura</li><li><strong>Second Captain</strong> — Hornbeck · Trinidad e Tobago</li><li><strong>Chief Officer</strong> — Tidewater International</li><li><strong>Business Development</strong> — Pollux Chile</li><li><strong>Second Officer / Chief Officer</strong> — Olympo S.A. & Ultragas · Valparaíso, Chile</li><li><strong>Third Officer</strong> — Southern Ship Management (CSAV) · Valparaíso, Chile</li><li>Experiência em navios LPG como terceiro, segundo e primeiro oficial (1999 – 2004)</li>",
+    "cv.teach":"<li><strong>Professor orientador de tese</strong> — Universidad Andrés Bello (2023 – 2024)</li><li><strong>Docente a distância</strong>, programa de especialização marítima — UNAB & SAAM Towage (2023 – 2026)</li><li><strong>Professor líder</strong>, curso para capitães de rebocadores ASD (simulador Wärtsilä) — Universidad Andrés Bello / Laureate (2017 – 2018)</li><li><strong>Instrutor</strong>, curso IMO 1.05 Gas Tanker — CIMAR, Marinha do Chile (2003)</li>",
+    "cv.grad":"<li><strong>Master Mariner, Unlimited</strong> — Autoridade Marítima do Chile (junho 2013)</li><li><strong>Doutorado Honorário em Negócios e Administração</strong> — EMIT, Suíça (dez. 2024)</li><li><strong>Doutorando em Management</strong> — Universidad Católica de Murcia, Espanha / Exeed College Dubai (4.º ano)</li><li><strong>Bachelor of Arts with Honours</strong> — Liverpool John Moores University, Reino Unido (junho 2025)</li><li><strong>MPhil in Applied Business Leadership & Management</strong> (julho 2023)</li><li><strong>MBA</strong> — Universidad Católica de Murcia, Espanha / Exeed College Dubai (junho 2023)</li><li><strong>Mestrado em Logística e Gestão de Operações</strong> — Universidad Andrés Bello, Chile (julho 2020)</li><li><strong>Diploma de Pós-graduação em Gestão de Operações</strong> — Universidad Adolfo Ibáñez, Chile (2008 – 2009)</li>",
+    "cv.exec":"<li>Professional Certificate in Digital Transformation — MIT (2024)</li><li>Executive Program in Neuroscience for Business — MIT (2024)</li><li>Management & Business Excellence — Columbia University (2021)</li><li>Breakthrough Innovation — Columbia Business School (2020)</li><li>Negotiation — University of Michigan (2017)</li><li>Outros programas do MIT: Cultural Awareness, Leadership, Technological Development Management</li>",
+    "cv.dip":"<li>Advanced Diploma in Flag-State Inspection & Classifications — IAMSP / IAMCS (2022)</li><li>Gestão da Cadeia de Suprimentos — Universidad Andrés Bello (2019)</li><li>Gestão de Estoques — Universidad Andrés Bello (2019)</li><li>Gestão Logística — Universidad Andrés Bello (2019)</li><li>Direção de Operações — Universidad Andrés Bello (2018)</li>",
+    "cv.c_mar":"<li>Loading Master — Incamp Institute (2020)</li><li>Curso Mooring & Loading Master</li><li>Dynamic Positioning Operator (DPO) Unlimited — Aberdeen College, UK</li><li>Sistema de manutenção AMOS</li><li>Navegação em águas antárticas</li><li>Curso de praticagem para canais e portos — DIRECTEMAR</li><li>Cursos IMO 1.01 a 6.10</li><li>HUET, H₂S e operador de guindaste</li>",
+    "cv.c_hse":"<li>ISM Lead Auditor — ABS Academy, Dubai</li><li>ISPS Internal Auditor — ABS Academy, Dubai</li><li>ILO-MLC — ABS Academy, Dubai</li><li>ISO 45001 — Requirements & Internal Auditing</li><li>Marine Investigation Certificate — MTA, UK</li>",
+    "cv.c_lead":"<li>Successful Negotiation — University of Michigan</li><li>Business Awareness — Universidad Adolfo Ibáñez</li><li>Psicologia do líder</li><li>Técnicas de trabalho em equipe e motivação</li><li>Economia e administração do transporte marítimo</li><li>Seminário de seguros marítimos</li>",
     "hub.title":"Todas as minhas informações em um só lugar","hub.cv":"Curriculum Vitae","hub.cv_desc":"Baixar em PDF","hub.blog_desc":"Artigos e reflexões","hub.papers_desc":"Teses, pesquisas e publicações","hub.deg":"Títulos e certificados","hub.deg_desc":"Formação, STCW e documentos","links.sec5":"Redes profissionais e sociais","papers.read":"→ Ler",
     nav: ['Início','Sobre mim','Serviços','CV','Títulos & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Bem-vindo a bordo","hero.subtitle":"Capitão de Navios · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",

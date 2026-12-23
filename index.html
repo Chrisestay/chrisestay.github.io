@@ -58,6 +58,13 @@
   .wave2 { position: absolute; bottom: 20px; height: 80px; width: 200%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'%3E%3Cpath fill='%23122040' d='M0,40 C360,80 720,0 1080,40 C1260,60 1350,30 1440,40 L1440,80 L0,80 Z'/%3E%3C/svg%3E") repeat-x; background-size: 720px 80px; animation: wave-anim 12s linear infinite reverse; opacity: 0.5; }
   @keyframes wave-anim { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
 
+  /* HUB */
+  #home .hero-content { min-height: 0; padding-top: 7rem; padding-bottom: 2.5rem; }
+  .hub { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 0 2rem 7rem; }
+  .hub-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; text-align: center; margin-bottom: 1.5rem; }
+  .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0.9rem; }
+  .link-card > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+
   /* ABOUT */
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
   .about-photo { width: 100%; max-width: 320px; margin: 0 auto 1.5rem; display: block; border: 2px solid rgba(201,168,76,0.3); filter: grayscale(20%); }
@@ -184,6 +191,8 @@
     nav { padding: 0.75rem 1rem; }
     .nav-center { gap: 0.6rem; }
     .about-grid { grid-template-columns: 1fr; }
+    #home .hero-content { padding-top: 10.5rem; }
+    .hub { padding-left: 1rem; padding-right: 1rem; }
     .tabs-nav { flex-wrap: wrap; }
     .tab-btn { font-size: 0.7rem; padding: 0.6rem 0.8rem; }
     .degree-card { flex-wrap: wrap; }
@@ -229,6 +238,21 @@
     <div class="hero-cta">
       <button class="btn-primary" onclick="showSection('servicios')" data-i18n="hero.cta_svc"></button>
       <button class="btn-outline" onclick="showSection('cv')" data-i18n="hero.cta1"></button>
+    </div>
+  </div>
+  <div class="hub">
+    <h2 class="hub-title" data-i18n="hub.title"></h2>
+    <div class="hub-grid">
+      <a class="link-card" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><div class="link-icon">💼</div><div><div class="link-name">LinkedIn</div><div class="link-desc" data-i18n="links.linkedin_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="files/christian_estay_resume.pdf" download><div class="link-icon">📄</div><div><div class="link-name" data-i18n="hub.cv"></div><div class="link-desc" data-i18n="hub.cv_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://captainchristian8.wordpress.com/" target="_blank" rel="noopener"><div class="link-icon">📝</div><div><div class="link-name">WordPress</div><div class="link-desc" data-i18n="hub.blog_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="mailto:estay.christian@gmail.com" ><div class="link-icon">✉️</div><div><div class="link-name">Gmail</div><div class="link-desc">estay.christian@gmail.com</div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://scholar.google.com/citations?hl=en&user=Gzaf-T0AAAAJ" target="_blank" rel="noopener"><div class="link-icon">🎓</div><div><div class="link-name">Google Scholar</div><div class="link-desc" data-i18n="links.scholar_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://orcid.org/0009-0001-8746-9973" target="_blank" rel="noopener"><div class="link-icon">🔬</div><div><div class="link-name">ORCID</div><div class="link-desc" data-i18n="links.orcid_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon">📷</div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon">💬</div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="#" onclick="event.preventDefault();showSection('papers')"><div class="link-icon">📚</div><div><div class="link-name">Papers</div><div class="link-desc" data-i18n="hub.papers_desc"></div></div><div class="link-arrow">→</div></a>
+      <a class="link-card" href="#" onclick="event.preventDefault();showSection('titulos')"><div class="link-icon">⚓</div><div><div class="link-name" data-i18n="hub.deg"></div><div class="link-desc" data-i18n="hub.deg_desc"></div></div><div class="link-arrow">→</div></a>
     </div>
   </div>
   <div class="hero-ocean"><div class="wave1"></div><div class="wave2"></div></div>
@@ -524,8 +548,13 @@
     </div>
     <div class="blog-grid">
       <a class="blog-card" href="https://captainchristian8.wordpress.com/autonomous-maritime-work-future/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🤖</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat1"></div><div class="blog-title" data-i18n="blog.title1"></div><div class="blog-excerpt" data-i18n="blog.exc1"></div><div class="blog-meta" data-i18n="blog.meta1"></div></div></a>
-      <a class="blog-card" href="https://captainchristian8.wordpress.com/the-chimp-paradox/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🧠</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat2"></div><div class="blog-title" data-i18n="blog.title2"></div><div class="blog-excerpt" data-i18n="blog.exc2"></div><div class="blog-meta" data-i18n="blog.meta2"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/get-you-know-your-brain/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🔬</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat4"></div><div class="blog-title" data-i18n="blog.title4"></div><div class="blog-excerpt" data-i18n="blog.exc4"></div><div class="blog-meta" data-i18n="blog.meta4"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/wellbeing/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">👂</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat5"></div><div class="blog-title" data-i18n="blog.title5"></div><div class="blog-excerpt" data-i18n="blog.exc5"></div><div class="blog-meta" data-i18n="blog.meta5"></div></div></a>
       <a class="blog-card" href="https://captainchristian8.wordpress.com/confidence-at-work/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">⚓</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat3"></div><div class="blog-title" data-i18n="blog.title3"></div><div class="blog-excerpt" data-i18n="blog.exc3"></div><div class="blog-meta" data-i18n="blog.meta3"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/mental-health/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🛟</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat6"></div><div class="blog-title" data-i18n="blog.title6"></div><div class="blog-excerpt" data-i18n="blog.exc6"></div><div class="blog-meta" data-i18n="blog.meta6"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/changing-you-behaviour/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🤝</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat7"></div><div class="blog-title" data-i18n="blog.title7"></div><div class="blog-excerpt" data-i18n="blog.exc7"></div><div class="blog-meta" data-i18n="blog.meta7"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/the-chimp-paradox/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🧠</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat2"></div><div class="blog-title" data-i18n="blog.title2"></div><div class="blog-excerpt" data-i18n="blog.exc2"></div><div class="blog-meta" data-i18n="blog.meta2"></div></div></a>
+      <a class="blog-card" href="https://captainchristian8.wordpress.com/what-can-we-do-for-a-new-me/" target="_blank" style="text-decoration:none;"><div class="blog-card-image">🧘</div><div class="blog-card-body"><div class="blog-category" data-i18n="blog.cat8"></div><div class="blog-title" data-i18n="blog.title8"></div><div class="blog-excerpt" data-i18n="blog.exc8"></div><div class="blog-meta" data-i18n="blog.meta8"></div></div></a>
     </div>
   </div>
 </section>
@@ -584,49 +613,54 @@
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Autonomous Maritime Work Future</div><div class="download-cat">Maritime Technology · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/autonomous-maritime-work-future/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/autonomous-maritime-work-future/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">The Chimp Paradox</div><div class="download-cat">Leadership & Psychology · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/the-chimp-paradox/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/the-chimp-paradox/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Confidence at Maritime Work</div><div class="download-cat">Professional Development · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/confidence-at-work/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/confidence-at-work/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Well Being</div><div class="download-cat">Cognitive Area · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/wellbeing/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/wellbeing/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Get to Know Your Brain</div><div class="download-cat">Cognitive Area · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/get-you-know-your-brain/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/get-you-know-your-brain/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Professionalism & Mental Health</div><div class="download-cat">Cognitive Area · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/mental-health/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/mental-health/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">Change Your Behavior</div><div class="download-cat">Cognitive Area · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/changing-you-behaviour/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/changing-you-behaviour/" target="_blank" data-i18n="papers.read"></a>
     </div>
     <div class="download-card">
       <div class="download-icon">📝</div>
       <div class="download-body"><div class="download-name">How to Act or Exercise to Get Better Experiences?</div><div class="download-cat">Cognitive Area · captainchristian8.wordpress.com</div></div>
-      <a class="download-btn" href="https://captainchristian8.wordpress.com/what-can-we-do-for-a-new-me/" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://captainchristian8.wordpress.com/what-can-we-do-for-a-new-me/" target="_blank" data-i18n="papers.read"></a>
     </div>
 
     <div class="download-section-label" data-i18n="papers.cat2"></div>
     <div class="download-card">
       <div class="download-icon">🔬</div>
+      <div class="download-body"><div class="download-name">Strategic Management in AI-Orchestrated Organizations: A Dynamic Capabilities Perspective</div><div class="download-cat">JBPAR</div></div>
+      <a class="download-btn" href="https://jbpar.org/article/strategic-management-in-ai-orchestrated-organizationsa-dynamic-capabilities-perspective" target="_blank" data-i18n="papers.read"></a>
+    </div>
+    <div class="download-card">
+      <div class="download-icon">🔬</div>
       <div class="download-body"><div class="download-name">Critical Review on Marine Energy in Chile</div><div class="download-cat" data-i18n="papers.research_desc"></div></div>
-      <a class="download-btn" href="https://drive.google.com/file/d/1eTPNxP0uSwIEF7rTZodCCJRYeOv-qCD_/view?usp=sharing" target="_blank">→ Leer</a>
+      <a class="download-btn" href="https://drive.google.com/file/d/1eTPNxP0uSwIEF7rTZodCCJRYeOv-qCD_/view?usp=sharing" target="_blank" data-i18n="papers.read"></a>
     </div>
 
     <div class="download-section-label" data-i18n="papers.cat3"></div>
@@ -650,6 +684,14 @@
     <div class="section-header">
       <div class="section-number">07</div>
       <div><div class="section-eyebrow" data-i18n="links.eyebrow"></div><h2 class="section-title" data-i18n="links.title"></h2></div>
+    </div>
+    <div style="margin-bottom:2rem;">
+      <div class="link-section-title" data-i18n="links.sec5"></div>
+      <div class="links-grid">
+        <a class="link-card" href="https://www.linkedin.com/in/christian-estay-ojeda-39298919/" target="_blank" rel="noopener"><div class="link-icon">💼</div><div><div class="link-name">LinkedIn</div><div class="link-desc" data-i18n="links.linkedin_desc"></div></div><div class="link-arrow">→</div></a>
+        <a class="link-card" href="https://www.instagram.com/chestay1975/" target="_blank" rel="noopener"><div class="link-icon">📷</div><div><div class="link-name">Instagram</div><div class="link-desc">@chestay1975</div></div><div class="link-arrow">→</div></a>
+        <a class="link-card" href="https://x.com/Chestay" target="_blank" rel="noopener"><div class="link-icon">💬</div><div><div class="link-name">X (Twitter)</div><div class="link-desc">@Chestay</div></div><div class="link-arrow">→</div></a>
+      </div>
     </div>
     <div style="margin-bottom:2rem;">
       <div class="link-section-title" data-i18n="links.sec1"></div>
@@ -705,13 +747,14 @@
 </section>
 
 <footer>
-  <p>© 2025 <span>Christian Estay Ojeda</span> · <span data-i18n="footer.role"></span></p>
+  <p>© 2026 <span>Christian Estay Ojeda</span> · <span data-i18n="footer.role"></span></p>
   <p style="margin-top:0.5rem;font-size:0.7rem;" data-i18n="footer.tagline"></p>
 </footer>
 
 <script>
 const i18n = {
   es: {
+    "hub.title":"Toda mi información en un solo lugar","hub.cv":"Curriculum Vitae","hub.cv_desc":"Descargar en PDF","hub.blog_desc":"Artículos y reflexiones","hub.papers_desc":"Tesis, investigaciones y publicaciones","hub.deg":"Títulos y certificados","hub.deg_desc":"Formación, STCW y documentos","links.sec5":"Redes profesionales y sociales","papers.read":"→ Leer",
     nav: ['Inicio','Sobre mí','Servicios','CV','Títulos & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Bienvenido a bordo","hero.subtitle":"Capitán de Naves · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",
     "hero.tagline":"Navegando los mares con experiencia, precisión y pasión. Especialista marino con una trayectoria forjada en alta mar.",
@@ -766,6 +809,11 @@ const i18n = {
     "blog.cat1":"Tecnología Marítima","blog.title1":"El futuro del trabajo marítimo autónomo","blog.exc1":"Los buques autónomos MASS están transformando la industria. Análisis del impacto en la tripulación, las competencias requeridas y las respuestas regulatorias.","blog.meta1":"Abril 2025 · captainchristian8.wordpress.com",
     "blog.cat2":"Liderazgo & Psicología","blog.title2":"La Paradoja del Chimpancé","blog.exc2":"Cómo el modelo de Steve Peters — mente emocional, lógica y computadora — puede mejorar el rendimiento y las relaciones en el entorno marítimo.","blog.meta2":"Abril 2025 · captainchristian8.wordpress.com",
     "blog.cat3":"Desarrollo Profesional","blog.title3":"Confianza en el trabajo marítimo","blog.exc3":"Factores clave que influyen en la autoconfianza de los profesionales marítimos: motivación, comunicación y manejo de situaciones de alta exigencia.","blog.meta3":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat4":"Neurociencia","blog.title4":"Conoce tu cerebro","blog.exc4":"La estructura del cerebro es similar en todos, pero su funcionamiento se moldea con la experiencia. Una introducción a su anatomía y a su capacidad de aprender y adaptarse.","blog.meta4":"Marzo 2025 · captainchristian8.wordpress.com",
+    "blog.cat5":"Inteligencia Emocional","blog.title5":"Bienestar","blog.exc5":"La empatía y la sintonía emocional como base de toda relación, con un ejercicio práctico para aprender a escuchar sin interrumpir.","blog.meta5":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat6":"Salud Mental a Bordo","blog.title6":"Profesionalismo y salud mental","blog.exc6":"Cómo el estrés y la fatiga psicológica afectan a la tripulación, y qué puede hacer un capitán para crear un buen clima moral y psicológico a bordo.","blog.meta6":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat7":"Comportamiento","blog.title7":"Cambia tu comportamiento","blog.exc7":"El contagio social: cómo las relaciones personales y profesionales influyen en tu ánimo, tus ideas y tu conducta.","blog.meta7":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat8":"Desarrollo Personal","blog.title8":"¿Cómo actuar o ejercitarse para tener mejores experiencias?","blog.exc8":"Ejercicios de autoevaluación sobre creatividad, inteligencia emocional y formas de pensar, para liderar mejor.","blog.meta8":"Abril 2025 · captainchristian8.wordpress.com",
     "papers.eyebrow":"Investigación & Publicaciones","papers.title":"Papers",
     "papers.cat0":"Tesis & Papers Académicos",
     "papers.thesis_desc":"Tesis de titulación — Investigación académica original",
@@ -783,6 +831,7 @@ const i18n = {
     "footer.role":"Capitán de Naves · Marine Specialist","footer.tagline":"Navegando hacia nuevos horizontes ⚓"
   },
   en: {
+    "hub.title":"Everything about me in one place","hub.cv":"Curriculum Vitae","hub.cv_desc":"Download as PDF","hub.blog_desc":"Articles and reflections","hub.papers_desc":"Theses, research and publications","hub.deg":"Degrees & certificates","hub.deg_desc":"Education, STCW and documents","links.sec5":"Professional & Social Networks","papers.read":"→ Read",
     nav: ['Home','About me','Services','CV','Degrees & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Welcome aboard","hero.subtitle":"Ship Captain · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",
     "hero.tagline":"Navigating the seas with experience, precision and passion. A marine specialist with a career forged on the open ocean.",
@@ -837,6 +886,11 @@ const i18n = {
     "blog.cat1":"Maritime Technology","blog.title1":"Autonomous Maritime Work Future","blog.exc1":"Maritime Autonomous Surface Vessels (MASS) are transforming shipping. An analysis of the impact on seafarer employment, required skills, and regulatory responses.","blog.meta1":"April 2025 · captainchristian8.wordpress.com",
     "blog.cat2":"Leadership & Psychology","blog.title2":"The Chimp Paradox","blog.exc2":"How Steve Peters' model — the emotional chimp, the logical human, and the computer — can improve performance and workplace relationships in the maritime environment.","blog.meta2":"April 2025 · captainchristian8.wordpress.com",
     "blog.cat3":"Professional Development","blog.title3":"Confidence at Maritime Work","blog.exc3":"Key factors influencing self-confidence in maritime professionals: motivation, communication, and handling high-demand situations on board.","blog.meta3":"April 2025 · captainchristian8.wordpress.com",
+    "blog.cat4":"Neuroscience","blog.title4":"Get to Know Your Brain","blog.exc4":"Our brains share the same structure, yet experience shapes how each one works. An introduction to brain anatomy and its capacity to learn and adapt.","blog.meta4":"March 2025 · captainchristian8.wordpress.com",
+    "blog.cat5":"Emotional Intelligence","blog.title5":"Well Being","blog.exc5":"Empathy and emotional attunement as the basis of every relationship, with a practical exercise in listening without interrupting.","blog.meta5":"April 2025 · captainchristian8.wordpress.com",
+    "blog.cat6":"Mental Health on Board","blog.title6":"Professionalism & Mental Health","blog.exc6":"How stress and psychological fatigue affect a crew, and what a captain can do to build a healthy moral and psychological climate on board.","blog.meta6":"April 2025 · captainchristian8.wordpress.com",
+    "blog.cat7":"Behavior","blog.title7":"Change Your Behavior","blog.exc7":"Social contagion: how personal and professional relationships influence your mood, your thinking and your actions.","blog.meta7":"April 2025 · captainchristian8.wordpress.com",
+    "blog.cat8":"Personal Growth","blog.title8":"How to Act or Exercise to Get Better Experiences?","blog.exc8":"Self-assessment exercises on creativity, emotional intelligence and ways of thinking, aimed at better leadership.","blog.meta8":"April 2025 · captainchristian8.wordpress.com",
     "papers.eyebrow":"Research & Publications","papers.title":"Papers",
     "papers.cat0":"Theses & Academic Papers",
     "papers.thesis_desc":"Graduation thesis — Original academic research",
@@ -854,6 +908,7 @@ const i18n = {
     "footer.role":"Ship Captain · Marine Specialist","footer.tagline":"Navigating toward new horizons ⚓"
   },
   pt: {
+    "hub.title":"Todas as minhas informações em um só lugar","hub.cv":"Curriculum Vitae","hub.cv_desc":"Baixar em PDF","hub.blog_desc":"Artigos e reflexões","hub.papers_desc":"Teses, pesquisas e publicações","hub.deg":"Títulos e certificados","hub.deg_desc":"Formação, STCW e documentos","links.sec5":"Redes profissionais e sociais","papers.read":"→ Ler",
     nav: ['Início','Sobre mim','Serviços','CV','Títulos & Cert.','Blog','Papers','Links'],
     "hero.eyebrow":"Bem-vindo a bordo","hero.subtitle":"Capitão de Navios · Marine Specialist · DBA · MBA · MPhil · BoA · M.Logistics",
     "hero.tagline":"Navegando os mares com experiência, precisão e paixão. Especialista marítimo com uma trajetória forjada em alto mar.",
@@ -908,6 +963,11 @@ const i18n = {
     "blog.cat1":"Tecnologia Marítima","blog.title1":"O futuro do trabalho marítimo autônomo","blog.exc1":"Os navios autônomos MASS estão transformando a indústria. Análise do impacto no emprego de marítimos, competências exigidas e respostas regulatórias.","blog.meta1":"Abril 2025 · captainchristian8.wordpress.com",
     "blog.cat2":"Liderança & Psicologia","blog.title2":"O Paradoxo do Chimpanzé","blog.exc2":"Como o modelo de Steve Peters — mente emocional, lógica e computador — pode melhorar o desempenho e as relações no ambiente marítimo.","blog.meta2":"Abril 2025 · captainchristian8.wordpress.com",
     "blog.cat3":"Desenvolvimento Profissional","blog.title3":"Confiança no trabalho marítimo","blog.exc3":"Fatores-chave que influenciam a autoconfiança dos profissionais marítimos: motivação, comunicação e gestão de situações de alta exigência.","blog.meta3":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat4":"Neurociência","blog.title4":"Conheça o seu cérebro","blog.exc4":"A estrutura do cérebro é semelhante em todos, mas a experiência molda o seu funcionamento. Uma introdução à sua anatomia e à sua capacidade de aprender e se adaptar.","blog.meta4":"Março 2025 · captainchristian8.wordpress.com",
+    "blog.cat5":"Inteligência Emocional","blog.title5":"Bem-estar","blog.exc5":"A empatia e a sintonia emocional como base de toda relação, com um exercício prático para aprender a escutar sem interromper.","blog.meta5":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat6":"Saúde Mental a Bordo","blog.title6":"Profissionalismo e saúde mental","blog.exc6":"Como o estresse e a fadiga psicológica afetam a tripulação, e o que um capitão pode fazer para criar um bom clima moral e psicológico a bordo.","blog.meta6":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat7":"Comportamento","blog.title7":"Mude o seu comportamento","blog.exc7":"O contágio social: como as relações pessoais e profissionais influenciam o seu humor, as suas ideias e a sua conduta.","blog.meta7":"Abril 2025 · captainchristian8.wordpress.com",
+    "blog.cat8":"Desenvolvimento Pessoal","blog.title8":"Como agir ou se exercitar para ter melhores experiências?","blog.exc8":"Exercícios de autoavaliação sobre criatividade, inteligência emocional e formas de pensar, para liderar melhor.","blog.meta8":"Abril 2025 · captainchristian8.wordpress.com",
     "papers.eyebrow":"Pesquisa & Publicações","papers.title":"Papers",
     "papers.cat0":"Teses & Papers Acadêmicos",
     "papers.thesis_desc":"Tese de titulação — Pesquisa acadêmica original",
